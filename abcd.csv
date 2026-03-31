@@ -1,0 +1,176 @@
+Algorithm,Size,Structure,Time(ms)
+Heapsort,20,random,0.0037
+Heapsort,20,sorted,0.0037
+Heapsort,20,reverse sorted,0.0036
+Heapsort,20,almost sorted,0.0037
+Heapsort,20,flat,0.0028
+Heapsort,50,random,0.01
+Heapsort,50,sorted,0.0105
+Heapsort,50,reverse sorted,0.0088
+Heapsort,50,almost sorted,0.0104
+Heapsort,50,flat,0.0093
+Heapsort,100,random,0.0232
+Heapsort,100,sorted,0.0235
+Heapsort,100,reverse sorted,0.024
+Heapsort,100,almost sorted,0.0233
+Heapsort,100,flat,0.0195
+Heapsort,1000,random,0.3448
+Heapsort,1000,sorted,0.3436
+Heapsort,1000,reverse sorted,0.3069
+Heapsort,1000,almost sorted,0.3469
+Heapsort,1000,flat,0.2831
+Heapsort,10000,random,4.6703
+Heapsort,10000,sorted,4.8021
+Heapsort,10000,reverse sorted,4.9471
+Heapsort,10000,almost sorted,4.454
+Heapsort,10000,flat,3.7119
+Merge sort,20,random,0.0602
+Merge sort,20,sorted,0.0449
+Merge sort,20,reverse sorted,0.0495
+Merge sort,20,almost sorted,0.0483
+Merge sort,20,flat,0.0462
+Merge sort,50,random,0.1177
+Merge sort,50,sorted,0.1165
+Merge sort,50,reverse sorted,0.1133
+Merge sort,50,almost sorted,0.1146
+Merge sort,50,flat,0.1163
+Merge sort,100,random,0.3686
+Merge sort,100,sorted,0.2136
+Merge sort,100,reverse sorted,0.2909
+Merge sort,100,almost sorted,0.2133
+Merge sort,100,flat,0.2202
+Merge sort,1000,random,2.2628
+Merge sort,1000,sorted,2.55
+Merge sort,1000,reverse sorted,3.0557
+Merge sort,1000,almost sorted,2.7245
+Merge sort,1000,flat,2.7435
+Merge sort,10000,random,27.9273
+Merge sort,10000,sorted,26.0437
+Merge sort,10000,reverse sorted,24.399
+Merge sort,10000,almost sorted,26.1488
+Merge sort,10000,flat,25.6823
+Quicksort,20,random,0.0024
+Quicksort,20,sorted,0.0017
+Quicksort,20,reverse sorted,0.0015
+Quicksort,20,almost sorted,0.0019
+Quicksort,20,flat,0.0026
+Quicksort,50,random,0.0063
+Quicksort,50,sorted,0.0037
+Quicksort,50,reverse sorted,0.0039
+Quicksort,50,almost sorted,0.0039
+Quicksort,50,flat,0.0053
+Quicksort,100,random,0.0122
+Quicksort,100,sorted,0.0138
+Quicksort,100,reverse sorted,0.008
+Quicksort,100,almost sorted,0.0076
+Quicksort,100,flat,0.011
+Quicksort,1000,random,0.1789
+Quicksort,1000,sorted,0.0776
+Quicksort,1000,reverse sorted,0.1086
+Quicksort,1000,almost sorted,0.0801
+Quicksort,1000,flat,0.1392
+Quicksort,10000,random,1.9744
+Quicksort,10000,sorted,0.9342
+Quicksort,10000,reverse sorted,0.992
+Quicksort,10000,almost sorted,1.0513
+Quicksort,10000,flat,1.928
+Insertion sort,20,random,0.0022
+Insertion sort,20,sorted,0.0006
+Insertion sort,20,reverse sorted,0.0041
+Insertion sort,20,almost sorted,0.0011
+Insertion sort,20,flat,0.0019
+Insertion sort,50,random,0.0168
+Insertion sort,50,sorted,0.0011
+Insertion sort,50,reverse sorted,0.0159
+Insertion sort,50,almost sorted,0.0017
+Insertion sort,50,flat,0.0088
+Insertion sort,100,random,0.0331
+Insertion sort,100,sorted,0.0016
+Insertion sort,100,reverse sorted,0.0601
+Insertion sort,100,almost sorted,0.0039
+Insertion sort,100,flat,0.0375
+Insertion sort,1000,random,3.1218
+Insertion sort,1000,sorted,0.0128
+Insertion sort,1000,reverse sorted,7.9418
+Insertion sort,1000,almost sorted,0.1576
+Insertion sort,1000,flat,2.4525
+Insertion sort,10000,random,475.797
+Insertion sort,10000,sorted,0.1236
+Insertion sort,10000,reverse sorted,635.983
+Insertion sort,10000,almost sorted,19.0861
+Insertion sort,10000,flat,244.251
+Bubble sort,20,random,0.0039
+Bubble sort,20,sorted,0.0021
+Bubble sort,20,reverse sorted,0.0043
+Bubble sort,20,almost sorted,0.0025
+Bubble sort,20,flat,0.0039
+Bubble sort,50,random,0.0274
+Bubble sort,50,sorted,0.0109
+Bubble sort,50,reverse sorted,0.0241
+Bubble sort,50,almost sorted,0.012
+Bubble sort,50,flat,0.0191
+Bubble sort,100,random,0.0807
+Bubble sort,100,sorted,0.0418
+Bubble sort,100,reverse sorted,0.0952
+Bubble sort,100,almost sorted,0.0432
+Bubble sort,100,flat,0.0739
+Bubble sort,1000,random,8.6416
+Bubble sort,1000,sorted,4.3619
+Bubble sort,1000,reverse sorted,10.6088
+Bubble sort,1000,almost sorted,4.4953
+Bubble sort,1000,flat,8.8107
+Bubble sort,10000,random,835.964
+Bubble sort,10000,sorted,432.429
+Bubble sort,10000,reverse sorted,976.606
+Bubble sort,10000,almost sorted,451.043
+Bubble sort,10000,flat,780.708
+Gnome sort,20,random,0.006
+Gnome sort,20,sorted,0.0006
+Gnome sort,20,reverse sorted,0.0061
+Gnome sort,20,almost sorted,0.0007
+Gnome sort,20,flat,0.0027
+Gnome sort,50,random,0.0181
+Gnome sort,50,sorted,0.0008
+Gnome sort,50,reverse sorted,0.035
+Gnome sort,50,almost sorted,0.0043
+Gnome sort,50,flat,0.0159
+Gnome sort,100,random,0.0697
+Gnome sort,100,sorted,0.0012
+Gnome sort,100,reverse sorted,0.1375
+Gnome sort,100,almost sorted,0.008
+Gnome sort,100,flat,0.0549
+Gnome sort,1000,random,6.9039
+Gnome sort,1000,sorted,0.0088
+Gnome sort,1000,reverse sorted,13.9917
+Gnome sort,1000,almost sorted,0.44
+Gnome sort,1000,flat,7.1843
+Gnome sort,10000,random,700.187
+Gnome sort,10000,sorted,0.0834
+Gnome sort,10000,reverse sorted,1408.9
+Gnome sort,10000,almost sorted,40.8767
+Gnome sort,10000,flat,570.484
+Selection sort,20,random,0.0065
+Selection sort,20,sorted,0.0031
+Selection sort,20,reverse sorted,0.0047
+Selection sort,20,almost sorted,0.0023
+Selection sort,20,flat,0.0029
+Selection sort,50,random,0.0135
+Selection sort,50,sorted,0.0113
+Selection sort,50,reverse sorted,0.0123
+Selection sort,50,almost sorted,0.0113
+Selection sort,50,flat,0.012
+Selection sort,100,random,0.0458
+Selection sort,100,sorted,0.0451
+Selection sort,100,reverse sorted,0.0442
+Selection sort,100,almost sorted,0.0424
+Selection sort,100,flat,0.0437
+Selection sort,1000,random,4.2874
+Selection sort,1000,sorted,4.0545
+Selection sort,1000,reverse sorted,4.2046
+Selection sort,1000,almost sorted,5.1924
+Selection sort,1000,flat,4.2418
+Selection sort,10000,random,418.514
+Selection sort,10000,sorted,414.702
+Selection sort,10000,reverse sorted,421.342
+Selection sort,10000,almost sorted,414.191
+Selection sort,10000,flat,421.232
