@@ -1,7 +1,491 @@
-<Solution>
-  <Configurations>
-    <Platform Name="x64" />
-    <Platform Name="x86" />
-  </Configurations>
-  <Project Path="Project1.vcxproj" Id="abc24b49-aaf8-4afa-86f7-26f38a281642" />
-</Solution>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <cstdlib>
+#include <ctime>
+#include <utility>
+#include <limits>
+#include <sstream>
+#include <chrono>
+#include <fstream>
+
+using namespace std;
+
+// MESSAGES
+
+void barrier()
+{
+    cout << "==================================================\n";
+}
+
+void error_message()
+{
+    barrier();
+    cout << "* INVALID INPUT !\n";
+    barrier();
+}
+
+void selection_text()
+{
+    cout << "   * Your selection >> ";
+}
+
+void generate_message(int size, int i)
+{
+    barrier();
+    const char* elements[] = { "random", "sorted", "reverse sorted", "almost sorted", "flat" };
+    cout << "* generating " << elements[i - 1] << " of size " << size << "\n";
+    barrier();
+}
+
+// MENUS
+
+void alg_menu()
+{
+    barrier();
+    const char* elements[] = { "Heapsort", "Merge sort", "Quicksort", "Insertion sort", "Bubble sort", "Gnome sort", "Selection sort" };
+    cout << "   Select a sorting algorithm:\n\n";
+    for (int i = 0; i < 7; i++)
+        cout << i + 1 << " " << elements[i] << "\n";
+    cout << "\n";
+}
+
+void size_menu()
+{
+    barrier();
+    const char* elements[] = { "20", "50", "100", "1.000", "10.000", "50.000", "100.000", "500.000", "1.000.000" };
+    cout << "   Select a list size:\n\n";
+    for (int i = 0; i < 9; i++)
+        cout << i + 1 << " " << elements[i] << "\n";
+    cout << "\n";
+}
+
+void structure_menu()
+{
+    barrier();
+    const char* elements[] = { "random", "sorted", "reverse sorted", "almost sorted", "flat" };
+    cout << "   Select a starting structure:\n\n";
+    for (int i = 0; i < 5; i++)
+        cout << i + 1 << " " << elements[i] << "\n";
+    cout << "\n";
+}
+
+// INPUT READER
+
+int read_choice(int max, bool ok)
+{
+    string line;
+    while (true)
+    {
+        selection_text();
+        getline(cin, line);
+        const int sizes[] = { 20, 50, 100, 1000, 10000, 50000, 100000, 500000, 1000000 };
+        stringstream ss(line);
+        int choice;
+        char extra;
+        if (ss >> choice && !(ss >> extra) && choice >= 1 && choice <= max)
+            if (ok == 1)
+                return sizes[choice - 1];
+            else
+                return choice;
+        error_message();
+    }
+}
+
+// GET FUNCTIONS
+
+int get_algorithm_choice()
+{
+    alg_menu();
+    return read_choice(7, 0);
+}
+
+int get_size_choice()
+{
+    size_menu();
+    return read_choice(9, 1);
+}
+
+int get_structure_choice()
+{
+    structure_menu();
+    return read_choice(5, 0);
+}
+
+string get_names(int choice, bool which_one)
+{
+    const char* sort_algorithms[] = { "Heapsort", "Merge sort", "Quicksort", "Insertion sort", "Bubble sort", "Gnome sort", "Selection sort" };
+    const char* structures[] = { "random", "sorted", "reverse sorted", "almost sorted", "flat" };
+    if (which_one == 0)
+        return sort_algorithms[choice - 1];
+    else
+        if (which_one == 1)
+            return structures[choice - 1];
+        else
+            return "something went wrong 0_0";
+}
+
+// SORT FUNCTIONS:
+
+// Heapsort
+
+template<typename T> void heap_sort_helper(vector<T>& v, int n, int i)
+{
+    int largest = i;
+    int l = 2 * i + 1;
+    int r = 2 * i + 2;
+
+    if (l < n && v[l] > v[largest])
+        largest = l;
+
+    if (r < n && v[r] > v[largest])
+        largest = r;
+
+    if (largest != i)
+    {
+        swap(v[i], v[largest]);
+        heap_sort_helper(v, n, largest);
+    }
+}
+
+template<typename T> void heapsort(vector<T>& v)
+{
+    int n = v.size();
+
+    for (int i = n / 2 - 1; i >= 0; i--)
+        heap_sort_helper(v, n, i);
+
+    for (int i = n - 1; i > 0; i--)
+    {
+        swap(v[0], v[i]);
+        heap_sort_helper(v, i, 0);
+    }
+}
+
+// Merge sort
+
+template<typename T> void merge(vector<T>& v, int left, int mid, int right)
+{
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    vector<T> L(n1), R(n2);
+
+    for (int i = 0; i < n1; i++)
+        L[i] = v[left + i];
+
+    for (int j = 0; j < n2; j++)
+        R[j] = v[mid + 1 + j];
+
+    int i = 0, j = 0, k = left;
+
+    while (i < n1 && j < n2)
+    {
+        if (L[i] <= R[j])
+            v[k++] = L[i++];
+        else
+            v[k++] = R[j++];
+    }
+
+    while (i < n1)
+        v[k++] = L[i++];
+
+    while (j < n2)
+        v[k++] = R[j++];
+}
+
+template<typename T> void mergesort_helper(vector<T>& v, int left, int right)
+{
+    if (left < right)
+    {
+        int mid = left + (right - left) / 2;
+
+        mergesort_helper(v, left, mid);
+        mergesort_helper(v, mid + 1, right);
+        merge(v, left, mid, right);
+    }
+}
+
+template<typename T> void mergesort(vector<T>& v)
+{
+    mergesort_helper(v, 0, v.size() - 1);
+}
+
+// Quicksort
+
+template<typename T> int partition(vector<T>& v, int left, int right)
+{
+    T pivot = v[(left + right) / 2];
+    int i = left;
+    int j = right;
+    while (i <= j)
+    {
+        while (v[i] < pivot) i++;
+        while (v[j] > pivot) j--;
+        if (i <= j)
+        {
+            swap(v[i], v[j]);
+            i++;
+            j--;
+        }
+    }
+    return i;
+}
+
+template<typename T> void quicksort_rec(vector<T>& v, int left, int right)
+{
+    if (left >= right)
+        return;
+    int index = partition(v, left, right);
+    if (left < index - 1)
+        quicksort_rec(v, left, index - 1);
+    if (index < right)
+        quicksort_rec(v, index, right);
+}
+
+template<typename T> void quicksort(vector<T>& v)
+{
+    if (!v.empty())
+        quicksort_rec(v, 0, v.size() - 1);
+}
+
+// Insertion sort
+
+template<typename T> void insertionsort(vector<T>& v)
+{
+    int n = v.size();
+
+    for (int i = 1; i < n; i++)
+    {
+        T key = v[i];
+        int j = i - 1;
+
+        while (j >= 0 && v[j] > key)
+        {
+            v[j + 1] = v[j];
+            j--;
+        }
+
+        v[j + 1] = key;
+    }
+}
+
+// Bubble sort
+
+template<typename T> void bubblesort(vector<T>& v)
+{
+    int n = v.size();
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < n - i - 1; j++)
+        {
+            if (v[j] > v[j + 1])
+                swap(v[j], v[j + 1]);
+        }
+    }
+}
+
+// Gnome sort
+
+template<typename T> void gnomesort(vector<T>& v)
+{
+    int i = 0;
+    int n = v.size();
+
+    while (i < n)
+    {
+        if (i == 0 || v[i] >= v[i - 1])
+            i++;
+        else
+        {
+            swap(v[i], v[i - 1]);
+            i--;
+        }
+    }
+}
+
+// Selection sort
+
+template<typename T> void selectionsort(vector<T>& v)
+{
+    int n = v.size();
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        int min_idx = i;
+
+        for (int j = i + 1; j < n; j++)
+        {
+            if (v[j] < v[min_idx])
+                min_idx = j;
+        }
+
+        swap(v[i], v[min_idx]);
+    }
+}
+
+// TIMER FUNCTION
+
+template<typename Func, typename T> double measure_time(Func sort_function, vector<T> data)
+{
+    auto start = chrono::high_resolution_clock::now();
+    sort_function(data);
+    auto end = chrono::high_resolution_clock::now();
+    chrono::duration<double, milli> duration = end - start;
+    return duration.count();
+}
+
+// WRITE FUNCTION
+
+void write_to_csv(string algorithm, int size, string structure, double time)
+{
+    ofstream file("results.csv", ios::app);
+    file << algorithm << "," << size << "," << structure << "," << time << "\n";
+    file.close();
+}
+
+void init_csv()
+{
+    ifstream check("results.csv");
+    if (!check.good())
+    {
+        ofstream file("results.csv");
+        file << "Algorithm,Size,Structure,Time(ms)\n";
+        file.close();
+    }
+    check.close();
+}
+
+// MAIN SORT FUNCTION
+
+void run_sort(int alg_choice, vector<int> data, int size, int structure_choice)
+{
+    double time = 0;
+    switch (alg_choice)
+    {
+        case 1: time = measure_time(heapsort<int>, data); break;
+        case 2: time = measure_time(mergesort<int>, data); break;
+        case 3: time = measure_time(quicksort<int>, data); break;
+        case 4: time = measure_time(insertionsort<int>, data); break;
+        case 5: time = measure_time(bubblesort<int>, data); break;
+        case 6: time = measure_time(gnomesort<int>, data); break;
+        case 7: time = measure_time(selectionsort<int>, data); break;
+        default:
+            error_message();
+            return;
+    }
+    cout << "* Time: " << time << " ms\n";
+    write_to_csv( get_names(alg_choice, 0), size, get_names(structure_choice, 1), time );
+}
+
+// GENERATE FUNCTIONS
+
+vector<int> generate_random(int size)
+{
+    vector<int> v(size);
+    for (int i = 0; i < size; i++)
+        v[i] = rand() % 100000;
+    return v;
+}
+
+vector<int> generate_sorted(int size)
+{
+    vector<int> v(size);
+    for (int i = 0; i < size; i++)
+        v[i] = i;
+    return v;
+}
+
+vector<int> generate_reverse_sorted(int size)
+{
+    vector<int> v(size);
+    for (int i = 0; i < size; i++)
+        v[i] = size - i;
+    return v;
+}
+
+vector<int> generate_almost_sorted(int size)
+{
+    vector<int> v = generate_sorted(size);
+    int swaps = size / 50 + 1;
+    for (int i = 0; i < swaps; i++)
+    {
+        int j = rand() % size;
+        int k = rand() % size;
+        swap(v[j], v[k]);
+    }
+    return v;
+}
+
+vector<int> generate_flat(int size)
+{
+    vector<int> v(size);
+    for (int i = 0; i < size; i++)
+        v[i] = rand() % 5;
+    return v;
+}
+
+vector<int> generate(int size, int structure)
+{
+    generate_message(size, structure);
+    switch (structure)
+    {
+        case 1: return generate_random(size);
+        case 2: return generate_sorted(size);
+        case 3: return generate_reverse_sorted(size);
+        case 4: return generate_almost_sorted(size);
+        case 5: return generate_flat(size);
+    }
+    return {};
+}
+
+// PRINT DATA SET (FOR TESTING ONLY)
+
+void print_vector(const vector<int>& v)
+{
+    for (int x : v)
+        cout << x << " ";
+    cout << "\n";
+}
+
+// RUN FUNCTION
+
+void run()
+{
+    /*
+     
+    // This is the "manual version"
+    
+    int alg_choice, size_choice, structure_choice;
+    
+    alg_choice = get_algorithm_choice();
+    size_choice = get_size_choice();
+    structure_choice = get_structure_choice();
+    
+    vector<int> data = generate(size_choice, structure_choice);
+
+    run_sort(alg_choice, data, size_choice, structure_choice);
+    
+    */
+
+    // This is the "automated version"
+
+    const int sizes[] = { 20, 50, 100, 1000, 10000, 50000, 100000, 500000, 1000000 };
+
+    for(int i = 1; i < 8; i++)
+        for(int j = 0; j < 9; j++)
+            for (int k = 1; k < 6; k++)
+            {
+                vector<int> data = generate(sizes[j], k);
+                run_sort(i, data, sizes[j], k);
+            }
+}
+
+int main()
+{
+    srand(time(NULL));
+    init_csv();
+    run();
+    return 0;
+}
